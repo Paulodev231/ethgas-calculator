@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHGas ROI Calculator</title>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; padding: 40px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 12px; width: 400px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: none; }
+        .result-box { margin-top: 20px; padding: 15px; background: #ef4444; border-radius: 6px; text-align: center; }
+        h2 { color: #38bdf8; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Gas Friction Loss</h2>
+        <label>Daily Protocol Volume ($)</label>
+        <input type="number" id="vol" value="1000000" oninput="calc()">
+        <label>Gas Failure Rate (%)</label>
+        <input type="number" id="fail" value="15" oninput="calc()">
+        <div class="result-box">
+            <small>ANNUAL REVENUE LOST</small>
+            <h1 id="lost">$0</h1>
+        </div>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 20px;">
+            *Based on average slippage and churn during gas spikes.
+        </p>
+    </div>
+
+    <script>
+        function calc() {
+            const vol = document.getElementById('vol').value;
+            const fail = document.getElementById('fail').value / 100;
+            const lost = (vol * fail * 365).toLocaleString();
+            document.getElementById('lost').innerText = '$' + lost;
+        }
+        window.onload = calc;
+    </script>
+</body>
+</html>
